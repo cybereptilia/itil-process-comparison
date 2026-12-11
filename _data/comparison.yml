@@ -1,0 +1,155 @@
+# One row per process. "match" describes how closely the ITIL 4 practice matches
+# Schiesser's process: strong, partial or none. "post" is the slug of the related post.
+- schiesser: Availability
+  chapter: 7
+  itil_v2: Availability management
+  itil4: Availability management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: strong
+  post: capacity-performance-and-availability
+  note: Same goal in both – keep services up and measure outages.
+- schiesser: Performance and tuning
+  chapter: 8
+  itil_v2: Capacity management (partly)
+  itil4: Capacity and performance management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: partial
+  post: capacity-performance-and-availability
+  note: Schiesser keeps tuning separate; ITIL 4 joins it with capacity.
+- schiesser: Production acceptance
+  chapter: 9
+  itil_v2: Release management
+  itil4: Release management; deployment management; service validation and testing
+  itil4_group: Service and technical management
+  v5_group: Product and service management
+  match: partial
+  post: release-deployment-vs-production-acceptance
+  note: Schiesser's single process is split across three ITIL 4 practices.
+- schiesser: Change management
+  chapter: 10
+  itil_v2: Change management
+  itil4: Change enablement
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: strong
+  post: change-enablement-vs-change-management
+  note: Same purpose; ITIL 4 adds standard changes and flexible change authorities.
+- schiesser: Problem management
+  chapter: 11
+  itil_v2: Problem management and incident management
+  itil4: Problem management; incident management; service request management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: partial
+  post: incident-vs-problem-management
+  note: Schiesser's process covers what ITIL splits into three practices.
+- schiesser: Storage management
+  chapter: 12
+  itil_v2: No direct equivalent
+  itil4: Infrastructure and platform management (partly)
+  itil4_group: Technical management
+  v5_group: Product and service management
+  match: partial
+  post: gaps-in-both-directions
+  note: ITIL treats storage only at a high level.
+- schiesser: Network management
+  chapter: 13
+  itil_v2: No direct equivalent
+  itil4: Infrastructure and platform management; monitoring and event management (partly)
+  itil4_group: Technical and service management
+  v5_group: Product and service management
+  match: partial
+  post: gaps-in-both-directions
+  note: No dedicated ITIL network practice.
+- schiesser: Configuration management
+  chapter: 14
+  itil_v2: Configuration management
+  itil4: Service configuration management (with IT asset management)
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: strong
+  post: service-configuration-management
+  note: ITIL adds services and relationships; Schiesser focuses on documenting versions.
+- schiesser: Capacity planning
+  chapter: 15
+  itil_v2: Capacity management
+  itil4: Capacity and performance management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: strong
+  post: capacity-performance-and-availability
+  note: Both forecast demand; Schiesser stresses workload forecasts from users.
+- schiesser: Strategic security
+  chapter: 16
+  itil_v2: Security management
+  itil4: Information security management
+  itil4_group: General management
+  v5_group: Product and service management
+  match: strong
+  post: continuity-and-security
+  note: Both protect confidentiality, integrity and availability.
+- schiesser: Business continuity
+  chapter: 17
+  itil_v2: IT service continuity management
+  itil4: Service continuity management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: strong
+  post: continuity-and-security
+  note: Both plan, test and update recovery for disasters.
+- schiesser: Facilities management
+  chapter: 18
+  itil_v2: No direct equivalent
+  itil4: No dedicated practice
+  itil4_group: "-"
+  v5_group: "-"
+  match: none
+  post: gaps-in-both-directions
+  note: Power, cooling and physical security are a Schiesser-only process.
+- schiesser: "Not one of the 12 (a function)"
+  chapter: 11
+  itil_v2: Service desk (a function)
+  itil4: Service desk
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: none
+  post: incident-vs-problem-management
+  note: Schiesser calls the service desk a function, not a process.
+- schiesser: "Not one of the 12"
+  chapter: 4
+  itil_v2: Service level management
+  itil4: Service level management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: none
+  post: gaps-in-both-directions
+  note: Schiesser covers SLAs in his customer service chapter.
+- schiesser: "Not one of the 12"
+  chapter: 1
+  itil_v2: Financial management for IT services
+  itil4: Service financial management
+  itil4_group: General management
+  v5_group: Product and service management
+  match: none
+  post: gaps-in-both-directions
+  note: Schiesser discusses business cases, not ongoing IT finance.
+- schiesser: "Part of problem management"
+  chapter: 11
+  itil_v2: Part of incident management (v2)
+  itil4: Service request management
+  itil4_group: Service management
+  v5_group: Product and service management
+  match: partial
+  post: incident-vs-problem-management
+  note: Schiesser treats requests as a subset of problem management.
+- schiesser: "Not one of the 12"
+  chapter: 4
+  itil_v2: "- (added in v3 as business relationship management)"
+  itil4: Relationship management
+  itil4_group: General management
+  v5_group: General management
+  match: none
+  post: gaps-in-both-directions
+  note: Closest Schiesser idea is identifying key customers.

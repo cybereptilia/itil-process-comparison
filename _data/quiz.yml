@@ -1,0 +1,40 @@
+- scenario: "The payroll system went down at 9 a.m. and employees cannot log in. What should happen first, according to ITIL 4?"
+  options: ["Problem management finds the root cause", "Incident management restores service as quickly as possible", "Change enablement schedules a fix for next week", "Capacity and performance management adds a server"]
+  answer: 1
+  explanation: "Incident management's goal is to restore normal service quickly. Finding the root cause comes later, in problem management."
+  link: /posts/incident-vs-problem-management/
+- scenario: "The same printer error has caused 40 tickets this month. Which practice looks for the underlying cause?"
+  options: ["Service desk", "Incident management", "Problem management", "Service request management"]
+  answer: 2
+  explanation: "A problem is the cause, or potential cause, of one or more incidents. Problem management investigates repeating incidents to remove the cause."
+  link: /posts/incident-vs-problem-management/
+- scenario: "A user asks for a larger monitor. In Schiesser's model, which process handles this?"
+  options: ["Change management", "Problem management (request management is a subset of it)", "Configuration management", "Production acceptance"]
+  answer: 1
+  explanation: "Schiesser treats request management as a subset of problem management. ITIL 4 gives it its own practice: service request management."
+  link: /posts/incident-vs-problem-management/
+- scenario: "Resetting a user's password follows the same low-risk documented steps every time. What type of change is this in ITIL 4?"
+  options: ["Emergency change", "Normal change", "Standard change", "It is not a change"]
+  answer: 2
+  explanation: "Standard changes are low-risk, pre-authorized and well documented, so they do not need a new approval each time."
+  link: /posts/change-enablement-vs-change-management/
+- scenario: "Before a new billing application goes live, operations wants proof that it has been tested and that the help desk is trained. Which Schiesser process covers this?"
+  options: ["Capacity planning", "Production acceptance", "Storage management", "Strategic security"]
+  answer: 1
+  explanation: "Production acceptance makes sure a new application is ready to run and be supported in production. ITIL 4 spreads this across release management, deployment management and service validation and testing."
+  link: /posts/release-deployment-vs-production-acceptance/
+- scenario: "Which of Schiesser's processes has no dedicated ITIL 4 practice at all?"
+  options: ["Facilities management", "Business continuity", "Change management", "Availability"]
+  answer: 0
+  explanation: "Power, air conditioning and physical data-center security get their own process in Schiesser's book but no dedicated ITIL practice."
+  link: /posts/gaps-in-both-directions/
+- scenario: "A team needs to know which servers, databases and network devices support the online banking service, and how they connect. Which ITIL 4 practice provides this?"
+  options: ["Service configuration management", "Service level management", "Deployment management", "Relationship management"]
+  answer: 0
+  explanation: "Service configuration management keeps accurate information about configuration items and the relationships between them."
+  link: /posts/service-configuration-management/
+- scenario: "How many practices does ITIL 4 define, and how many does ITIL (Version 5) keep?"
+  options: ["26 and 34", "34 and 34", "12 and 22", "34 and 22"]
+  answer: 1
+  explanation: "ITIL 4 has 34 practices. ITIL (Version 5), released in 2026, keeps all 34 but regroups them into product and service management practices and general management practices."
+  link: /posts/itil-versions-processes-to-practices/

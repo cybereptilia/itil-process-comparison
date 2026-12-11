@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /search.json
+---
+[
+{% for post in site.posts %}  {
+    "type": "Post",
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "tags": {{ post.tags | jsonify }},
+    "content": {{ post.content | replace: '<', ' <' | strip_html | normalize_whitespace | jsonify }}
+  },
+{% endfor %}{% for t in site.data.glossary %}{% assign slug = t.term | slugify %}  {
+    "type": "Glossary",
+    "title": {{ t.term | jsonify }},
+    "url": {{ '/glossary/' | relative_url | append: '#' | append: slug | jsonify }},
+    "tags": [],
+    "content": {{ t.definition | jsonify }}
+  },
+{% endfor %}{% for row in site.data.comparison %}  {
+    "type": "Comparison table",
+    "title": {{ row.schiesser | append: ' ↔ ' | append: row.itil4 | jsonify }},
+    "url": {{ '/comparison/' | relative_url | jsonify }},
+    "tags": [],
+    "content": {{ row.note | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}]

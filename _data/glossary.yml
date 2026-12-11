@@ -1,0 +1,67 @@
+# Key terms. "source" says whose definition is summarized: ITIL 4 or Schiesser (2010).
+- term: Availability
+  source: ITIL 4
+  definition: The ability of a service to perform its agreed function when required.
+- term: Capacity management
+  source: Schiesser
+  definition: Optimizing the use of resources that already exist today, a tactical activity. Schiesser contrasts it with capacity planning.
+- term: Capacity planning
+  source: Schiesser
+  definition: Predicting the types, quantities and timing of resources needed to meet accurately forecasted workloads, a strategic activity.
+- term: Change
+  source: ITIL 4
+  definition: The addition, modification or removal of anything that could have a direct or indirect effect on services.
+- term: Change Advisory Board (CAB)
+  source: Schiesser
+  definition: The forum that reviews, approves and schedules changes, usually meeting weekly. ITIL 4 prefers the broader idea of a change authority.
+- term: Change authority
+  source: ITIL 4
+  definition: The person or group responsible for authorizing a change. Different types of change can have different change authorities.
+- term: Configuration item (CI)
+  source: ITIL 4
+  definition: Any component that needs to be managed in order to deliver an IT service.
+- term: Configuration management database (CMDB)
+  source: ITIL 4
+  definition: A database used to store configuration records and the relationships between them.
+- term: Emergency change
+  source: ITIL 4
+  definition: A change that must be implemented as soon as possible, for example to resolve an incident or apply a security patch.
+- term: Function
+  source: Schiesser
+  definition: A unit on the organization chart with strict boundaries and its own staff to manage, such as the service desk. Schiesser contrasts it with a process.
+- term: Incident
+  source: ITIL 4
+  definition: An unplanned interruption to a service or a reduction in the quality of a service.
+- term: Known error
+  source: ITIL 4
+  definition: A problem that has been analyzed but has not yet been resolved.
+- term: Normal change
+  source: ITIL 4
+  definition: A change that must be scheduled, assessed and authorized according to a standard process.
+- term: Practice
+  source: ITIL 4
+  definition: A set of organizational resources designed for performing work or accomplishing an objective. ITIL 4 has 34 practices instead of processes.
+- term: Problem
+  source: ITIL 4
+  definition: A cause, or potential cause, of one or more incidents.
+- term: Process
+  source: Schiesser
+  definition: A set of activities that crosses department boundaries and is managed with process metrics. Schiesser describes 12 systems management processes.
+- term: Production acceptance
+  source: Schiesser
+  definition: A methodology for consistently and successfully deploying application systems into production, regardless of platform.
+- term: Resolved vs. closed
+  source: Schiesser
+  definition: A problem is resolved when service is restored, but closed only when the customer confirms the fix worked and the problem has not returned.
+- term: Service level agreement (SLA)
+  source: ITIL 4
+  definition: A documented agreement between a service provider and a customer that identifies the services required and the expected level of service.
+- term: Service request
+  source: ITIL 4
+  definition: A request from a user for something that is a normal part of service delivery, such as information, access or a new device.
+- term: Standard change
+  source: ITIL 4
+  definition: A low-risk, pre-authorized change that is well understood and documented, and can be implemented without additional authorization.
+- term: Workaround
+  source: ITIL 4
+  definition: A solution that reduces or eliminates the impact of an incident or problem for which a full resolution is not yet available.

@@ -1,0 +1,56 @@
+---
+layout: page
+title: Side-by-side comparison table
+permalink: /comparison/
+wide: true
+summary: Schiesser's 12 processes mapped to ITIL v2 processes, ITIL 4 practices and the new ITIL (Version 5) groupings, plus the ITIL practices that Schiesser does not list. Search, filter by match strength, or click a column heading to sort.
+---
+<div class="toolbar">
+  <input type="search" id="compare-search" placeholder="Filter rows, e.g. “change” or “continuity”" aria-label="Filter table rows">
+  <select id="compare-match" aria-label="Filter by match strength">
+    <option value="all">All match levels</option>
+    <option value="strong">Strong matches</option>
+    <option value="partial">Partial matches</option>
+    <option value="none">No equivalent</option>
+  </select>
+</div>
+<div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr>
+        <th scope="col">Schiesser process</th>
+        <th scope="col">Chapter</th>
+        <th scope="col">ITIL v2 process</th>
+        <th scope="col">ITIL 4 practice</th>
+        <th scope="col">ITIL 4 group</th>
+        <th scope="col">Version 5 group</th>
+        <th scope="col">Match</th>
+        <th scope="col">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in site.data.comparison %}
+      {% case row.match %}{% when "strong" %}{% assign rank = "1" %}{% when "partial" %}{% assign rank = "2" %}{% else %}{% assign rank = "3" %}{% endcase %}
+      <tr data-match="{{ row.match }}">
+        <td><strong>{{ row.schiesser }}</strong></td>
+        <td data-sort="{{ row.chapter | prepend: '00' | slice: -2, 2 }}">Ch. {{ row.chapter }}</td>
+        <td>{{ row.itil_v2 }}</td>
+        <td>{{ row.itil4 }}</td>
+        <td>{{ row.itil4_group }}</td>
+        <td>{{ row.v5_group }}</td>
+        <td data-sort="{{ rank }}"><span class="match match-{{ row.match }}">{{ row.match | capitalize }}</span></td>
+        <td>{{ row.note }} <a href="{{ '/posts/' | append: row.post | append: '/' | relative_url }}">Read more</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="result-count" id="compare-count"></p>
+<div class="legend">
+  <span><span class="match match-strong">Strong</span> same purpose and scope</span>
+  <span><span class="match match-partial">Partial</span> overlap, but boundaries differ</span>
+  <span><span class="match match-none">None</span> no dedicated counterpart</span>
+</div>
+
+<h2>How to read this table</h2>
+<p>The ITIL v2 column matters because Schiesser’s comparison chapter (Chapter 6) lines his processes up against the ITIL v2 processes, which were current when he wrote. ITIL 4 replaced processes with 34 broader <strong>practices</strong> in 2019, and ITIL (Version 5) kept all 34 in 2026 while regrouping them, so the last two group columns show how the same practice is classified in each version. Chapter numbers in the “Not one of the 12” rows point to where Schiesser discusses the idea without making it a process.</p>

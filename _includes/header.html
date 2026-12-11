@@ -1,0 +1,31 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-icon" aria-hidden="true">🧭</span>
+      <span class="brand-text">{{ site.title }}</span>
+    </a>
+    <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {% assign nav = "Home|/,Compare|/comparison/,Quiz|/quiz/,Glossary|/glossary/,Topics|/tags/,References|/references/,About|/about/" | split: "," %}
+      {% for item in nav %}
+        {% assign parts = item | split: "|" %}
+        <a href="{{ parts[1] | relative_url }}" {% if page.url == parts[1] %}class="active" aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" aria-label="Search the blog" title="Search (press /)">🔍</button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark mode" title="Light / dark mode">🌓</button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-row">
+      <input type="search" id="search-input" placeholder="Search posts, practices, terms…" autocomplete="off">
+      <button class="icon-btn" id="search-close" aria-label="Close search">✕</button>
+    </div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Tip: press <kbd>/</kbd> anywhere to search and <kbd>Esc</kbd> to close.</p>
+  </div>
+</div>

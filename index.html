@@ -1,0 +1,51 @@
+---
+layout: default
+title: Home
+---
+<section class="container hero">
+  <h1>Comparing <span class="itil">ITIL</span> practices with <span class="sch">Schiesser’s</span> 12 systems management processes</h1>
+  <p>{{ site.description }} Each post puts one ITIL practice side by side with its closest process from the textbook, explains where they agree and where they differ, and ends with a practical example.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ '/comparison/' | relative_url }}">Open the comparison table</a>
+    <a class="btn" href="{{ '/quiz/' | relative_url }}">Take the practice quiz</a>
+    <button class="btn" type="button" data-open-search>🔍 Search</button>
+  </div>
+</section>
+
+<section class="container">
+  {% assign strong = site.data.comparison | where: "match", "strong" | size %}
+  {% assign partial = site.data.comparison | where: "match", "partial" | size %}
+  <div class="stats">
+    <div class="stat"><b>34</b><span>ITIL 4 practices (kept in Version 5)</span></div>
+    <div class="stat"><b>12</b><span>Schiesser systems management processes</span></div>
+    <div class="stat"><b>{{ strong }}</b><span>Strong matches in the comparison table</span></div>
+    <div class="stat"><b>{{ partial }}</b><span>Partial matches with different boundaries</span></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title">
+    <h2>Posts</h2>
+    <span class="meta">{{ site.posts | size }} comparisons</span>
+  </div>
+  {% assign all_tags = "" | split: "" %}
+  {% for post in site.posts %}{% for tag in post.tags %}{% unless all_tags contains tag %}{% assign all_tags = all_tags | push: tag %}{% endunless %}{% endfor %}{% endfor %}
+  {% assign all_tags = all_tags | sort %}
+  <div class="filter-bar" role="group" aria-label="Filter posts by topic">
+    <button class="chip active" data-filter="all">All</button>
+    {% for tag in all_tags %}<button class="chip" data-filter="{{ tag }}">{{ tag }}</button>{% endfor %}
+  </div>
+  <div class="card-grid">
+    {% for post in site.posts %}
+    <article class="card" data-tags="{{ post.tags | join: '|' }}">
+      <span class="meta">{{ post.date | date: "%b %-d, %Y" }}{% if post.match %} · <span class="match match-{{ post.match | downcase }}">{{ post.match }} match</span>{% endif %}</span>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      {% if post.compares %}
+      <div class="pair"><span class="p-itil">ITIL: {{ post.compares.itil }}</span><span class="p-sch">Schiesser: {{ post.compares.schiesser }}</span></div>
+      {% endif %}
+      <p>{{ post.summary }}</p>
+      <div class="tag-list">{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

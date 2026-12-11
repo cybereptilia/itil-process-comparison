@@ -1,0 +1,22 @@
+# Site settings for GitHub Pages (Jekyll). No theme or plugins are needed:
+# all layouts, styles and scripts live in this repository.
+title: "ITIL Process Compass"
+tagline: "Comparing ITIL practices with Schiesser's 12 systems management processes"
+description: "A student blog for CECS 6230 IT Operations that compares ITIL processes and practices across versions and against the 12 IT systems management processes in Schiesser's IT Systems Management."
+author: "Rosaliz V. Garcia"
+course: "CECS 6230 IT Operations, Polytechnic University of Puerto Rico"
+github_username: cybereptilia
+
+# The site is served from https://cybereptilia.github.io/itil-process-comparison/
+url: "https://cybereptilia.github.io"
+baseurl: "/itil-process-comparison"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+permalink: /posts/:title/
+timezone: America/Puerto_Rico
+
+exclude:
+  - README.md

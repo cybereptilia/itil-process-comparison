@@ -1,0 +1,26 @@
+---
+layout: page
+title: Glossary
+permalink: /glossary/
+summary: Short definitions of the key terms used across the blog. Each term shows whether the definition summarizes ITIL 4 or Schiesser's textbook.
+---
+<div class="toolbar">
+  <input type="search" id="glossary-search" placeholder="Search terms…" aria-label="Search glossary terms">
+</div>
+{% assign letters = "" | split: "" %}
+{% for t in site.data.glossary %}{% assign l = t.term | slice: 0 %}{% unless letters contains l %}{% assign letters = letters | push: l %}{% endunless %}{% endfor %}
+<div class="alpha" role="group" aria-label="Filter by first letter">
+  <button class="chip active" data-letter="all">All</button>
+  {% for l in letters %}<button class="chip" data-letter="{{ l }}">{{ l }}</button>{% endfor %}
+</div>
+<p class="result-count" id="glossary-count"></p>
+<div class="glossary">
+  {% assign sorted_terms = site.data.glossary | sort: "term" %}
+  {% for t in sorted_terms %}
+  <div class="term" data-first="{{ t.term | slice: 0 }}" id="{{ t.term | slugify }}">
+    <h3>{{ t.term }}</h3>
+    <p>{{ t.definition }}</p>
+    <span class="src tag">{{ t.source }}</span>
+  </div>
+  {% endfor %}
+</div>
